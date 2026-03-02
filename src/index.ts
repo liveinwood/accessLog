@@ -8,7 +8,7 @@ async function main(): Promise<void> {
   try {
     const options = parseArgs(process.argv);
     const aggregator = createAggregator(options.mode, normalizeUri);
-    await streamLogFile(options.logFilePath, (record) => aggregator.addRecord(record));
+    await streamLogFile(process.stdin, (record) => aggregator.addRecord(record));
     const output = formatOutput(aggregator.getResult());
     process.stdout.write(output + '\n');
   } catch (err) {

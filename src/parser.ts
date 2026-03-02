@@ -1,5 +1,5 @@
-import * as fs from 'fs';
 import * as readline from 'readline';
+import { Readable } from 'stream';
 import { LogRecord } from './types';
 
 const MONTH_MAP: Record<string, number> = {
@@ -60,11 +60,10 @@ function parseTimestamp(str: string): Date | null {
 }
 
 export async function streamLogFile(
-  filePath: string,
+  input: Readable,
   onRecord: (record: LogRecord) => void
 ): Promise<void> {
-  const fileStream = fs.createReadStream(filePath, { encoding: 'utf-8' });
-  const rl = readline.createInterface({ input: fileStream, crlfDelay: Infinity });
+  const rl = readline.createInterface({ input, crlfDelay: Infinity });
 
   for await (const line of rl) {
     const trimmed = line.trim();

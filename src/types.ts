@@ -8,7 +8,6 @@ export interface LogRecord {
 
 export interface CliOptions {
   mode: Mode;
-  logFilePath: string;
 }
 
 export type HourlyBucket = Record<string, number>;

@@ -4,7 +4,6 @@ export function parseArgs(argv: string[]): CliOptions {
   const args = argv.slice(2);
 
   let mode: Mode | undefined;
-  let logFilePath: string | undefined;
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--mode') {
@@ -16,17 +15,12 @@ export function parseArgs(argv: string[]): CliOptions {
       }
       mode = value;
       i++;
-    } else if (!args[i].startsWith('-')) {
-      logFilePath = args[i];
     }
   }
 
   if (!mode) {
     throw new Error('--mode <ip|uri> is required.');
   }
-  if (!logFilePath) {
-    throw new Error('Log file path is required as a positional argument.');
-  }
 
-  return { mode, logFilePath };
+  return { mode };
 }
